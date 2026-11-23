@@ -26,7 +26,8 @@ High-concurrency e-commerce order and inventory orchestration engine built with 
   - [x] Custom domain exceptions & centralized `GlobalExceptionHandler` (`@RestControllerAdvice`)
 - [ ] **Phase 4: Redis Cache-Aside & Catalog Engine**
   - [x] `RedisConfig` (`@EnableCaching`, 10-min TTL, `GenericJacksonJsonRedisSerializer`) & validated Product DTOs (`CreateProductRequest`, `UpdateProductRequest`, `ProductResponse`)
-  - [ ] Product lookup caching (`@Cacheable` / TTL) and automatic cache eviction (`@CacheEvict`) on price/stock updates (`ProductService`)
+  - [x] Product lookup caching (`@Cacheable`), cache update (`@CachePut`), and automatic cache eviction (`@CacheEvict`) with soft-delete (`ProductService`)
+  - [ ] RESTful Catalog API (`ProductController`) with dynamic `Specification` filtering & `Pageable` pagination
 - [ ] **Phase 5: Concurrency-Safe Inventory Reservation & Order State Machine**
   - [ ] 3-Dimensional Stock Management (`availableStock`, `reservedStock`, `sold`)
   - [ ] Overselling prevention via Optimistic Locking (`@Version`) & Atomic Conditional SQL updates
